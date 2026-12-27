@@ -117,8 +117,8 @@ serve(async (req) => {
         },
       ],
       mode: 'payment',
-      success_url: `${req.headers.get('origin')}/portal/index.html?extra_deposit=true`,
-      cancel_url: `${req.headers.get('origin')}/portal/extra-deposit.html?canceled=true`,
+      success_url: `${req.headers.get('origin')}/pages/portal/index.html?extra_deposit=true`,
+      cancel_url: `${req.headers.get('origin')}/pages/portal/extra-deposit.html?canceled=true`,
       metadata: {
         supabase_user_id: user.id,
         payment_type: 'extra_deposit',

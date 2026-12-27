@@ -60,134 +60,72 @@ A full-featured, invite-only family financial platform and social hub. Members c
 ## Project Structure
 
 ```
+├── .cursor/rules/                # Project rules
+├── .github/workflows/            # CI workflows
 ├── index.html                    # Splash screen → auth redirect
 ├── manifest.json                 # PWA manifest
 ├── sw.js                         # Service worker
 ├── CNAME                         # justicemcneal.com
 │
-├── auth/
-│   ├── login.html                # Login page
-│   └── reset-password.html       # Password reset
+├── pages/                        # Current HTML pages
+│   ├── login/                    # pages/login/
+│   ├── reset-password/           # pages/reset-password/
+│   ├── style-guide/              # pages/style-guide/
+│   └── portal/                   # pages/portal/, member-facing pages
 │
-├── portal/                       # Member-facing pages (13)
-│   ├── index.html                # Dashboard (quick-link grid)
-│   ├── feed.html                 # Social feed
-│   ├── contribution.html         # Change contribution amount
-│   ├── extra-deposit.html        # One-time deposit via Stripe
-│   ├── history.html              # Payment history
-│   ├── investments.html          # Investment portfolio
-│   ├── milestones.html           # Milestone roadmap
-│   ├── quests.html               # Quest board
-│   ├── events.html               # Family events
-│   ├── settings.html             # Account & billing settings
-│   ├── profile.html              # Member profile (own or ?id=)
-│   ├── onboarding.html           # First-time setup wizard
-│   └── connect-return.html       # Stripe Connect return handler
 │
-├── admin/                        # Admin-facing pages (9)
-│   ├── index.html                # Admin hub
-│   ├── invite.html               # Invite new members
-│   ├── members.html              # Member management
-│   ├── deposits.html             # Record manual deposits
-│   ├── transactions.html         # Transaction viewer
-│   ├── investments.html          # Manage investments
-│   ├── quests.html               # Quest CRUD + verification
-│   ├── payouts.html              # Payout console & ledger
-│   └── brand.html                # Brand logo management
+├── admin/                        # Admin-facing pages
+│
+├── events/                       # Public event pages
+│   ├── index.html
+│   ├── payments/
+│   └── seat-info/
 │
 ├── css/
-│   └── shared.css                # All custom styles (glass, dock, notifications, etc.)
+│   ├── shared.css
+│   ├── pages/
+│   ├── tailwind.source.css
+│   ├── tailwind.portal.css
+│   └── tailwind.Theme_JMLLC001.css
 │
 ├── js/
 │   ├── config.js                 # Supabase client init & helpers
-│   ├── splash.js                 # Splash screen animation
-│   ├── sw-register.js            # SW registration + PWA standalone detection
-│   │
-│   ├── auth/
-│   │   ├── login.js
-│   │   ├── reset-password.js
-│   │   └── shared.js             # Auth guards, logout, nav profile loader
-│   │
+│   ├── auth/                     # Shared auth helpers
+│   ├── pages/                    # Page entries (index.js per page)
+│   │   ├── index/
+│   │   ├── login/
+│   │   ├── portal/
+│   │   ├── reset-password/
+│   │   └── shared/
+│   ├── portal/                   # Legacy feature bundles until migrated
+│   ├── admin/
 │   ├── components/
-│   │   ├── pageShell.js          # Nav, footer, tab bar, drawer, dock edit mode
-│   │   ├── notifications.js      # Notification panel logic + real-time subscription
-│   │   └── layout.js             # Admin layout component
-│   │
-│   ├── portal/
-│   │   ├── pages/portal/           # Dashboard page modules (index.js entry)
-│   │   ├── contribution.js       # Contribution form
-│   │   ├── extra-deposit.js      # Extra deposit form
-│   │   ├── history.js            # History page
-│   │   ├── settings.js           # Settings page
-│   │   │
-│   │   ├── feed/                 # Social feed (8 modules)
-│   │   │   ├── state.js          # Shared state & config
-│   │   │   ├── render.js         # Post HTML rendering
-│   │   │   ├── loader.js         # Infinite scroll & data fetching
-│   │   │   ├── composer.js       # New post / edit composer
-│   │   │   ├── actions.js        # Like, bookmark, delete, react
-│   │   │   ├── comments.js       # Comment threads & replies
-│   │   │   ├── filters.js        # Feed tab filtering
-│   │   │   └── init.js           # Bootstrap & event wiring
-│   │   │
-│   │   ├── profile/              # Member profiles (9 modules)
-│   │   │   ├── state.js          # Shared state
-│   │   │   ├── utils.js          # Helpers (time ago, escape, etc.)
-│   │   │   ├── loader.js         # Profile data fetching
-│   │   │   ├── badges.js         # Badge rendering
-│   │   │   ├── posts.js          # Posts grid & feed tab
-│   │   │   ├── milestones.js     # Milestones tab
-│   │   │   ├── tabs.js           # Tab switching
-│   │   │   ├── edit.js           # Edit profile modal
-│   │   │   └── index.js          # Bootstrap
-│   │   │
-│   │   ├── investments/          # Portfolio (4 modules)
-│   │   │   ├── config.js, init.js, charts.js, renders.js
-│   │   │
-│   │   ├── milestones/           # Milestones (5 modules)
-│   │   │   ├── config.js, init.js, renders.js, history.js, celebration.js
-│   │   │
-│   │   ├── quests/               # Quests (3 modules)
-│   │   │   ├── config.js, init.js, renders.js
-│   │   │
-│   │   └── onboarding/           # Onboarding wizard (5 modules)
-│   │       ├── state.js, init.js, steps.js, photo.js, contribution.js
-│   │
-│   └── admin/
-│       ├── hub.js, dashboard.js, invite.js, deposits.js
-│       ├── transactions.js, investments.js, quests.js
-│       ├── payouts.js, brand.js
+│   ├── events/
+│   └── react/                    # Built output: settings.js and settings.js.map
+│
+├── react/                        # React + TypeScript source
+│   ├── components/
+│   ├── features/
+│   ├── islands/
+│   └── lib/
 │
 ├── assets/
-│   └── icons/
-│       ├── icon-192.svg          # PWA icon 192×192
-│       └── icon-512.svg          # PWA icon 512×512
+├── public/
+├── theme/
+├── cloudflare/
+├── scripts/                      # Build, verify, and one-off scripts
 │
 ├── supabase/
-│   ├── functions/                # 13 Edge Functions
-│   │   ├── backfill-invoice-fees/
-│   │   ├── backfill-receipt-urls/
-│   │   ├── birthday-payout/
-│   │   ├── create-billing-portal/
-│   │   ├── create-checkout-session/
-│   │   ├── create-connect-onboarding/
-│   │   ├── create-extra-deposit/
-│   │   ├── deactivate-user/
-│   │   ├── invite-user/
-│   │   ├── reactivate-user/
-│   │   ├── send-payout/
-│   │   ├── stripe-webhook/
-│   │   └── update-subscription/
-│   │
-│   └── migrations/               # 23 migrations (001–023)
-│       ├── 001_initial_schema.sql
-│       ├── ...
-│       └── 023_notifications.sql
+│   ├── functions/                # Edge Functions
+│   └── migrations/               # SQL migrations
 │
-└── docs/
-    └── product/
-        └── ROADMAP.md            # Full product roadmap
+├── docs/                         # See docs/README.md
+│
+├── _archive/upgradeImports/      # Archived nav.js and nav.css; not referenced by the site
+└── .tmp/                         # Screenshot scratch
 ```
+
+Page entries live in `js/pages/`. `js/portal/` holds legacy feature bundles until migrated. `react/` is the React source; `js/react/` is the built output.
 
 ---
 

@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
 
 const BASE_URL   = 'https://justicemcneal.com';
 const LOGIN_URL  = `${BASE_URL}/pages/login/`;
-const EVENTS_URL = `${BASE_URL}/portal/events.html`;
+const EVENTS_URL = `${BASE_URL}/pages/portal/events.html`;
 
 const ADMIN_EMAIL     = process.env.E2E_ADMIN_EMAIL;
 const ADMIN_PASSWORD  = process.env.E2E_ADMIN_PASSWORD;

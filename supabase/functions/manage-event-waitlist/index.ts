@@ -198,7 +198,7 @@ async function offerNextSpot(supabase: any, eventId: string) {
           user_id: next.user_id,
           title: '🎉 A spot opened up!',
           body: `A spot is available for "${event?.title}". Claim it within 24 hours!`,
-          url: `/portal/events.html`,
+          url: `/pages/portal/events.html`,
         }),
       })
     }

@@ -13,7 +13,7 @@ const { chromium } = require(playwrightPath);
 const CHROMIUM_PATH = 'C:\\Users\\justi\\AppData\\Local\\ms-playwright\\chromium-1217\\chrome-win64\\chrome.exe';
 const BASE_URL = process.env.E2E_BASE_URL || 'https://justicemcneal.com';
 const LOGIN_URL = `${BASE_URL}/pages/login/`;
-const EVENTS_URL = `${BASE_URL}/portal/events.html`;
+const EVENTS_URL = `${BASE_URL}/pages/portal/events.html`;
 const EMAIL = process.env.E2E_ADMIN_EMAIL || 'mcneal.justin99@gmail.com';
 const PASS  = process.env.E2E_ADMIN_PASSWORD || 'Monday23!';
 

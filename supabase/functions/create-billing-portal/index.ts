@@ -64,7 +64,7 @@ serve(async (req) => {
     // Create portal session config
     const portalConfig: Stripe.BillingPortal.SessionCreateParams = {
       customer: customerData.stripe_customer_id,
-      return_url: `${req.headers.get('origin')}/portal/settings.html`,
+      return_url: `${req.headers.get('origin')}/pages/portal/settings.html`,
     }
 
     // Add flow data if specified

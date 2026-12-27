@@ -306,9 +306,9 @@ async function runPublicRegression(browser) {
         const portalRedirect = pub.signIn.some((h) => {
             try {
                 const decoded = decodeURIComponent(h);
-                return decoded.includes('/portal/events.html') && decoded.includes('event=');
+                return decoded.includes('/pages/portal/events.html') && decoded.includes('event=');
             } catch (_) {
-                return h.includes('/portal/events.html') && h.includes('event=');
+                return h.includes('/pages/portal/events.html') && h.includes('event=');
             }
         });
         record('public', 'sign-in points to portal event', portalRedirect, pub.signIn[0] || 'none');

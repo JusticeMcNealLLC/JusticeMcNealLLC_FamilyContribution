@@ -87,7 +87,7 @@ serve(async (req) => {
             icon: '/assets/icons/icon-192.svg',
             badge: '/assets/icons/icon-192.svg',
             tag: `notif-${type}-${Date.now()}`,
-            data: { url: link || '/portal/feed.html' },
+            data: { url: link || '/pages/portal/feed.html' },
         })
 
         // Send to all subscriptions in parallel

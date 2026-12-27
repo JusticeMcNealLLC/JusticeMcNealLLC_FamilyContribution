@@ -113,8 +113,8 @@ serve(async (req) => {
     const accountLink = await stripe.accountLinks.create({
       account: connectAccountId,
       type: 'account_onboarding',
-      return_url: return_url || `${siteUrl}/portal/connect-return.html?status=complete`,
-      refresh_url: refresh_url || `${siteUrl}/portal/connect-return.html?status=refresh`,
+      return_url: return_url || `${siteUrl}/pages/portal/connect-return.html?status=complete`,
+      refresh_url: refresh_url || `${siteUrl}/pages/portal/connect-return.html?status=refresh`,
       collection_options: {
         fields: 'eventually_due',           // only collect what's required
         future_requirements: 'omit',        // skip future requirement fields

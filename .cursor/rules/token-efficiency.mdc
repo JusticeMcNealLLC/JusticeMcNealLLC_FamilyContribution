@@ -1,0 +1,73 @@
+---
+description: Token budget + accuracy — cheapest path to a correct answer; never guess (shared weekly pool)
+alwaysApply: true
+---
+
+# Token efficiency — efficient, not careless
+
+Cursor and the owner's other AI apps share **one weekly usage pool** that does not roll over.
+
+**Goal: the cheapest path to a *correct* result.** A wrong answer, a guessed name, or a redo costs far more than one extra read. Cut waste, never evidence.
+
+## Never guess (non-negotiable)
+
+- Do not state facts about code, schema, data, config, APIs, or plan status that you have not seen **in this chat** (file read, grep hit, query result, command output). If you have not checked, say "unverified" or check.
+- Before using a function, table, column, env var, file path, or API field: grep or read to confirm it exists and has that shape. Never invent names.
+- Before calling something "done", "fixed", "deployed", or "passing": show the check that proves it. No check → say what is unproven.
+- External facts (Supabase, Stripe, or other API behavior, limits, fees): use docs or a live read; if you can't, label it as an assumption.
+- When unsure between two readings of the task, ask one short question rather than build the wrong thing.
+- Saving tokens is never a reason to skip a check that a phase Exit, a migration, a payment, or a legal/structure document depends on.
+
+## Reading — targeted, but enough
+
+- Locate first (Grep/Glob with a narrow `path`), then read the relevant range with a little surrounding context. Read the whole file when you will edit much of it or its structure matters (config, schema, small files).
+- On large files, find the symbol first, then read only that line range plus a little context. Do not read a multi-thousand-line file whole to change one function.
+- Read the docs the task or the phase's `## Phase N` section names. Read more only when needed to avoid guessing, and say which file and why in one line. Do not browse other plans, Done plans, or indexes "for context".
+- Don't re-read a file you already have unless it may have changed.
+- Skip `node_modules/`, `.git/`, `.tmp/`, backups, images, PSD files, and JSON dumps unless the task names them.
+- This workspace holds two separate projects. Read only the target project's rules for the tree you are editing. See `AGENTS.md` at the JMT root.
+- Prefer one well-aimed search over several broad ones. Batch independent reads in one turn.
+- Subagents: only for genuinely wide searches or when the owner asks. One at a time, narrow prompt, low effort; verify what it reports before relying on it.
+
+## Writing output
+
+- Lead with the result. Fewest words that stay clear — no preamble, no recap of the request, no pasting code you just wrote.
+- Do include what the owner needs to act: what changed, what is unverified, what needs them.
+- Do only what was asked. List worthwhile extras as one-line suggestions instead of doing them.
+- Edit with targeted replacements; don't rewrite a whole file to change a few lines.
+- In chat, show only changed lines or a short excerpt. Give the path instead of reprinting a file or a long command result.
+
+## Cache stability
+
+- Don't edit `.cursor/rules/`, `AGENTS.md`, or skills mid-task; batch rule changes into their own short chat. Changed rules invalidate cached context for every later turn.
+- Don't switch models mid-chat; start a new chat instead.
+
+## Commands and verification
+
+- Run the cheapest check that actually proves the change. Widen only if it fails or the change is risky.
+- Don't retry a failing command more than twice without a new hypothesis; then stop and report what you saw.
+- Filter long output to summaries and failures, but never hide the error lines you need.
+
+## Stop and ask first
+
+- Before work likely to touch more than ~5 files, run many tool calls, or do open-ended research: state the plan in two lines and wait for go, unless the assigned plan phase already authorizes it.
+- If blocked, report the blocker and the best next step instead of improvising.
+- Do not commit, push, deploy, or change live payments, contributions, or member data unless the owner asked.
+
+## Model and effort
+
+| Work | Use |
+|---|---|
+| Status flips, doc edits, small single-file fixes | Low effort |
+| Normal implementation phase | Medium effort |
+| Planning chats, multi-file debugging, migrations, payments, schema | High effort |
+| xhigh / max, third-party models | Only when the owner asks |
+
+Escalate one level if the cheaper model is guessing, looping, or failed once on the same problem.
+
+## Plan jobs
+
+- One phase per implementation chat, then stop, unless the owner asks to continue.
+- Mark a phase Done only with evidence for every Exit condition.
+- Do not redo a failed phase in a loop; mark `Blocked (...)` with the reason and stop.
+- No empty "nothing to report" messages.

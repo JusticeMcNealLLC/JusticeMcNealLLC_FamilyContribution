@@ -25,7 +25,7 @@ serve(async (req) => {
     if (ref) canonicalParams.set('ref', ref)
     const canonicalUrl = slug
       ? `${SITE_URL}/events/?${canonicalParams.toString()}`
-      : `${SITE_URL}/portal/events.html`
+      : `${SITE_URL}/pages/portal/events.html`
 
     if (!slug) {
       return new Response(null, {

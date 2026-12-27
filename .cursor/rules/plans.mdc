@@ -1,0 +1,50 @@
+---
+description: JMT plans — lean 2-file format (README + PHASES), 3-5 chunky phases, no cutting corners
+alwaysApply: true
+---
+
+# JMT — plans and phases
+
+This project's plans live in `docs/plans/`.
+
+Workspace projects:
+
+- `JusticeMcNealLLC/docs/plans/`
+- `JusticeMcNealLegacyFoundation/docs/plans/`
+
+A plan that spans both projects lives in the project that owns the change, and names the other project in its README. Do not merge the two projects.
+
+## Lean 2-file format (new plans)
+
+- **`README.md`** — concise, **≤ ~5 KB**: Goal, Done when, Status, Locked decisions, out of scope. Do not repeat phase specs here.
+- **`PHASES.md`** — phase table (Status, Depends, Parallel, Do, Exit, Do not) **plus** per-phase `## Phase N` sections with **Goal, Target files, Do not, Exit check**.
+- **No separate `PROMPTS.md` for new plans.**
+- **Skip plan folders for small 1–2 file fixes** — do them directly.
+- Existing plans under `JusticeMcNealLLC/docs/superpowers/plans/` stay as they are unless the owner asks to rewrite them.
+
+## Phase count — lean, never thinner on quality
+
+- **Aim for 3–5 chunky phases** for standard plans. Use more only for genuinely massive multi-system plans.
+- **Never cut corners:** fewer phases cuts ceremony and duplicated docs, never rigor. Code quality, edge cases, tests, safety, and verifiable Exit checks must match what a larger phase breakdown would produce.
+- Do not start implementation until PHASES has checkable Exit criteria and clear file scopes.
+
+## Creating or rebuilding a plan
+
+When the owner adds a plan, opens a stub, or says a plan is next:
+
+1. Write the lean 2-file plan to the authoring bar in `docs/plan-authoring.md`.
+2. Update that project's `docs/plans/README.md` Status.
+3. Do not implement in the planning chat.
+
+## Chat discipline
+
+- Planning chat authors `README.md` + `PHASES.md`; never implements feature code.
+- Implementation chat: one phase only; mark Done only when Exit is true.
+- **Parallel:** max **two** chats; Depends met; no shared-file edits; `solo` alone.
+- **Mid-phase checkpoint (long phases only):** Normal phases finish in one chat. If a chunky phase grows long enough that context bloat would waste tokens, stop at a clean green checkpoint, set that PHASES row to `In progress (checkpoint: <what's done>; next: <what's left>)` — **never** `Done` until the full Exit check passes — and let a fresh chat pick up from there.
+
+## Index status
+
+Values: `Not started` · `Active` · `Paused` · `Done (YYYY-MM-DD)`.
+
+**Done** means every PHASES row is Done.

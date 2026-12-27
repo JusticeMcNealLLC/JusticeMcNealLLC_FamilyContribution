@@ -113,8 +113,8 @@ serve(async (req) => {
         },
       ],
       mode: 'subscription',
-      success_url: `${req.headers.get('origin')}/portal/index.html?success=true`,
-      cancel_url: `${req.headers.get('origin')}/portal/contribution.html?canceled=true`,
+      success_url: `${req.headers.get('origin')}/pages/portal/index.html?success=true`,
+      cancel_url: `${req.headers.get('origin')}/pages/portal/contribution.html?canceled=true`,
       metadata: {
         supabase_user_id: user.id,
       },

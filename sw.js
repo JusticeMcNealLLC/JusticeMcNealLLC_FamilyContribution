@@ -9,7 +9,6 @@ const SHELL_ASSETS = [
     '/pages/portal/index.html',
     '/pages/portal/feed.html',
     '/pages/portal/quests.html',
-    '/portal/settings.html',
     '/pages/portal/settings.html',
     '/js/pages/portal/index.js',
     '/js/pages/portal/ui/greeting.js',
